@@ -294,6 +294,8 @@ def save(path):
            + chunk(b"IEND", b""))
     with open(path, "wb") as f:
         f.write(png)
+        f.flush()
+        os.fsync(f.fileno())
     os.chmod(path, 0o644)
 
 if __name__ == "__main__":
