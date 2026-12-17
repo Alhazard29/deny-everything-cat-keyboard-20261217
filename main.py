@@ -265,6 +265,17 @@ rrect(58, 84, 268, 196, 42, C("FFFFFF"))
 poly([(210, 188), (262, 188), (238, 252)], C("FFFFFF"))
 text(78, 112, "ME?!", 62, INK)
 
+# ink paw-print trail across the desk: evidence, denied anyway
+for i, (pxx, pyy, flip) in enumerate(((96, 742, 1), (168, 762, -1), (244, 740, 1))):
+    ellipse(pxx, pyy, 17, 13, blend(C("8A5A3B"), INK, 0.55))
+    for toe in (-1, 0, 1):
+        ellipse(pxx + toe * 15, pyy - 17 + abs(toe) * 4 * flip, 7, 9,
+                blend(C("8A5A3B"), INK, 0.55))
+# a second sweat bead, smaller, flying off the raised paw
+poly([(238, 402), (226, 436), (252, 436)], GLOW)
+ellipse(239, 441, 14, 13, GLOW)
+ellipse(234, 436, 4, 5, C("FFFFFF"))
+
 # vignette corners
 for i in range(18):
     a = i / 18
